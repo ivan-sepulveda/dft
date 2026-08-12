@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
+import { SITE_URL } from '@/lib/siteUrl'
 import Navbar from '@/components/Navbar'
 import '../globals.css'
 
@@ -20,7 +21,10 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+// metadataBase is required for the file-based opengraph-image to be emitted as
+// an absolute URL — crawlers reject relative og:image values.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Duty Hunter',
   description: 'Track duty-free products spotted at airports worldwide',
 }

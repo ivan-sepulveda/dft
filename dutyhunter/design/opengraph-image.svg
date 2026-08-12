@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+
+  <!-- ==== background ==== -->
+  <rect width="1200" height="630" fill="#ffffff"/>
+
+  <!-- faint flight-path arcs for texture -->
+  <g fill="none" stroke="#e8e8e8" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round">
+    <path d="M -60 470 C 260 340, 940 340, 1260 470"/>
+    <path d="M -60 540 C 300 400, 900 400, 1260 540"/>
+  </g>
+  <g fill="none" stroke="#efefef" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round">
+    <path d="M -60 150 C 300 40, 900 40, 1260 150"/>
+  </g>
+
+  <!-- inset frame -->
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#e5e5e5" stroke-width="2" rx="10"/>
+
+  <!-- ==== mark: tag + airplane ==== -->
+  <g transform="translate(600 210) rotate(-8) scale(1.18) translate(-120 -70)">
+
+    <!-- tag body -->
+    <path d="M 0,70 L 62,6 Q 68,0 76,0 L 226,0 Q 240,0 240,14 L 240,126 Q 240,140 226,140 L 76,140 Q 68,140 62,134 Z"
+          fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+
+    <!-- tag hole -->
+    <circle cx="62" cy="70" r="13" fill="none" stroke="#111111" stroke-width="9"/>
+
+    <!-- airplane, top-down, nose right; centred in the tag body and tilted for lift -->
+    <g transform="translate(158 70) rotate(-12) scale(0.68) translate(-23 -50)">
+      <path d="M 98,50 L 66,57 L 26,57 L 2,94 L -10,94 L 2,54 L -30,54 L -43,74 L -54,74 L -47,50
+               L -54,26 L -43,26 L -30,46 L 2,46 L -10,6 L 2,6 L 26,43 L 66,43 Z"
+            fill="#111111" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- ==== wordmark ==== -->
+  <text x="600" y="425" text-anchor="middle"
+        font-family="Liberation Sans, Arial, Helvetica, sans-serif"
+        font-size="92" font-weight="bold" fill="#111111">Duty Hunter</text>
+
+  <!-- ==== tagline ==== -->
+  <text x="600" y="482" text-anchor="middle"
+        font-family="Liberation Sans, Arial, Helvetica, sans-serif"
+        font-size="29" fill="#6b6b6b">Track duty-free finds at airports worldwide</text>
+
+  <!-- ==== domain ==== -->
+  <line x1="500" y1="524" x2="700" y2="524" stroke="#d8d8d8" stroke-width="2"/>
+  <text x="600" y="558" text-anchor="middle"
+        font-family="Liberation Sans, Arial, Helvetica, sans-serif"
+        font-size="22" fill="#9a9a9a">dft.iesepulveda.com</text>
+
+</svg>
