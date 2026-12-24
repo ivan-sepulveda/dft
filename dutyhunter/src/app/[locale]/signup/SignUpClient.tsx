@@ -42,7 +42,9 @@ export default function SignUpClient() {
       email,
       password,
       options: {
-        data: { username },
+        // `app` tells the shared project's signup trigger which app this is.
+        data: { username, app: 'dft' },
+        emailRedirectTo: window.location.origin,
       },
     })
 

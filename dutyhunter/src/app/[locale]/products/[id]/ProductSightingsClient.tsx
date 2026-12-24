@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { BUCKETS } from '@/lib/supabase/config'
 import Image from 'next/image'
 
 type Product = {
@@ -133,7 +134,7 @@ export default function ProductSightingsClient() {
 
       photoRows.forEach((photo) => {
         const { data: urlData } = supabase.storage
-          .from('sighting-photos')
+          .from(BUCKETS.sightingPhotos)
           .getPublicUrl(photo.storage_path)
 
         if (!urlsBySighting[photo.sighting_id]) {

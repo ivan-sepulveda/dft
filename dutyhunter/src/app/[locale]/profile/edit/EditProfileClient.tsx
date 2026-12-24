@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { BUCKETS } from '@/lib/supabase/config'
 import { useRef } from 'react'
 import { resizeImageToSquare } from '@/lib/resizeImageToSquare'
 import Image from 'next/image'
@@ -96,7 +97,7 @@ export default function EditProfileClient() {
       const filePath = `${user.id}/avatar-${Date.now()}.jpg`
 
       const { error: uploadError } = await supabase.storage
-        .from('avatars')
+        .from(BUCKETS.avatars)
         .upload(filePath, resizedBlob, { contentType: 'image/jpeg' })
 
       if (uploadError) {
@@ -105,7 +106,7 @@ export default function EditProfileClient() {
         return
       }
 
-      const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(filePath)
+      const { data: urlData } = supabase.storage.from(BUCKETS.avatars).getPublicUrl(filePath)
 
       const { error: updateError } = await supabase
         .from('profiles')

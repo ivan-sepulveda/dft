@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { BUCKETS } from '@/lib/supabase/config'
 import Combobox from '@/components/Combobox'
 import imageCompression from 'browser-image-compression'
 
@@ -181,7 +182,7 @@ export default function NewSightingClient() {
         const filePath = `${user.id}/${newSighting.id}-${Date.now()}.${fileExt}`
 
         const { error: uploadError } = await supabase.storage
-          .from('sighting-photos')
+          .from(BUCKETS.sightingPhotos)
           .upload(filePath, photoFile)
 
         if (uploadError) {

@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { DB_SCHEMA } from './config'
 
 // Lightweight, read-only Supabase client for use inside generateMetadata()
 // functions (Server Components only, never in client code). Uses the public
@@ -8,6 +9,7 @@ import { createClient } from '@supabase/supabase-js'
 export function createMetadataClient() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { db: { schema: DB_SCHEMA } }
   )
 }
