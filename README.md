@@ -13,7 +13,7 @@ Duty Hunter is a web app for tracking duty-free products spotted at airport stor
 - **Backend / API:** Supabase
 - **Database:** Supabase Postgres
 - **Authentication:** Supabase Auth (signup, login, email confirmation, password reset)
-- **File storage:** Supabase Storage — `sighting-photos`, `product-images`/`reference-photos`, and `avatars` (all public)
+- **File storage:** Supabase Storage — `dft-sighting-photos`, `dft-product-images`, and `dft-avatars` (all public)
 - **Hosting:** Vercel
 - **Source control:** GitHub (public)
 - **Domain:** dft.iesepulveda.com
@@ -91,19 +91,16 @@ dft/helpers/
 1. Clone the repo and `cd dutyhunter`
 2. Install dependencies: `npm install`
 3. Copy `.env.local.example` to `.env.local` and fill in your Supabase project URL and anon key
-4. In the Supabase Dashboard, create these **Storage buckets** (all public): `sighting-photos`, `product-images` (or `reference-photos`), `avatars`
-5. Run the database setup scripts in `db/` (schema → grants → policies → seeds, in that order)
+4. Run `db/shared/dft.sql` in the Supabase SQL editor (creates the `dft` schema, policies, signup trigger and storage buckets)
+5. In the Supabase Data API settings, add `dft` to **Exposed schemas**
 6. Run the dev server: `npm run dev`
 7. Visit `localhost:3000`
 
-## Database setup order
+## Database setup
 
-When setting up a fresh Supabase project, run the SQL files in this order:
+The app shares one Supabase project with other demos, so its tables live in a `dft` schema and its buckets start with `dft-`. `db/shared/dft.sql` sets all of it up and matches the live database.
 
-1. `db/schema/*.sql` (tables, constraints, triggers, in numbered order)
-2. `db/grants/grants.sql`
-3. `db/policies/*.sql`
-4. `db/seeds/*.sql` (optional — sample/reference data)
+The older files in `db/schema`, `db/grants` and `db/policies` target the `public` schema of a standalone project. They're kept for reference and should not be run on the shared project.
 
 Note: grants and RLS policies are two separate layers — a policy alone doesn't grant table access if the role was never explicitly granted permission. When debugging a "permission denied" error, check `information_schema.role_table_grants` in addition to `pg_policies`. This has bitten us more than once — a policy or grant written into a `.sql` file isn't live until it's actually been run against the database.
 
