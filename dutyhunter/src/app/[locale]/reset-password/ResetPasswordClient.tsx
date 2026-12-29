@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
+import FocusHeading from '@/components/FocusHeading'
 import { createClient } from '@/lib/supabase/client'
 
 export default function ResetPasswordClient() {
@@ -77,10 +78,10 @@ export default function ResetPasswordClient() {
         }}
       >
         <div style={{ maxWidth: '400px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
+          <FocusHeading style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
             {t('resetLinkInvalidTitle')}
-          </h1>
-          <p style={{ fontSize: '15px', color: '#666' }}>{t('resetLinkInvalidBody')}</p>
+          </FocusHeading>
+          <p style={{ fontSize: '15px', color: 'var(--muted)' }}>{t('resetLinkInvalidBody')}</p>
         </div>
       </div>
     )
@@ -98,10 +99,10 @@ export default function ResetPasswordClient() {
         }}
       >
         <div style={{ maxWidth: '400px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
+          <FocusHeading style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
             {t('resetSuccessTitle')}
-          </h1>
-          <p style={{ fontSize: '15px', color: '#666' }}>{t('resetSuccessBody')}</p>
+          </FocusHeading>
+          <p style={{ fontSize: '15px', color: 'var(--muted)' }}>{t('resetSuccessBody')}</p>
         </div>
       </div>
     )
@@ -130,7 +131,7 @@ export default function ResetPasswordClient() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '4px' }}>
           {t('resetPasswordTitle')}
         </h1>
-        <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '24px' }}>
           {t('resetPasswordSubtitle')}
         </p>
 
@@ -151,6 +152,8 @@ export default function ResetPasswordClient() {
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                aria-describedby="password-hint"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={6}
@@ -170,14 +173,19 @@ export default function ResetPasswordClient() {
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: '13px',
-                  color: '#888',
+                  color: 'var(--muted)',
                   padding: '4px',
                 }}
               >
                 {showPassword ? '🙈' : '👁️'}
               </button>
             </div>
-            <p style={{ fontSize: '12px', color: '#888', marginTop: '4px' }}>{t('passwordHint')}</p>
+            <p
+              id="password-hint"
+              style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}
+            >
+              {t('passwordHint')}
+            </p>
           </div>
 
           {error && (
@@ -225,7 +233,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
 }

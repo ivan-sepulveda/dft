@@ -91,28 +91,28 @@
     "map": {
       "title": "Explore the airports",
       "description": "Browse airports around the world on a map or as a list, and star the ones on your route.",
-      "alt": "Airports page showing a world map covered in airport pins"
+      "alt": "The Airports page in map view: a world map with blue pins on airports across every inhabited continent, most tightly packed in Europe, North America, and the Middle East."
     },
     "products": {
       "title": "Search the catalog",
       "description": "Look up a product by name or brand, and star the ones you want to keep an eye on.",
-      "alt": "Products page with a search for Yamazaki whisky"
+      "alt": "The Products page with “Yamazaki” typed in the search box. The first result is Suntory Yamazaki 12 Year Aged, shown as a bottle beside its box, with a star button to add it to favorites."
     },
     "sighting": {
       "title": "See where it was spotted",
       "description": "Each product lists its sightings: the airport, store, and terminal, the date it was seen, and any photo or notes the traveler added.",
-      "alt": "Sightings of Sobranie Black Russians, with one at George Bush Intercontinental Airport"
+      "alt": "The page for Sobranie Black Russians with one sighting: iS Duty Free, Terminal D, George Bush Intercontinental Airport. It has a photo, the note “Duty Free above Amex Lounge”, and the date July 5, 2026."
     },
     "report": {
       "title": "Report what you find",
       "description": "Found something yourself? Pick the airport, store, and product, add a photo or note if you like, and other travelers can see it.",
-      "alt": "Report a sighting form filled in for George Bush Intercontinental Airport"
+      "alt": "The Report a sighting form filled in: George Bush Intercontinental Airport, iS Duty Free in Terminal D near gate D7, Sobranie Black Russians, the date, and the note “On the shelf next to the register”. Below are buttons to add a photo and submit."
     }
   },
   "airportsPage": {
     "title": "Airports",
-    "addToFavorites": "Add to favorites",
-    "removeFromFavorites": "Remove from favorites",
+    "addToFavorites": "Add {name} to favorites",
+    "removeFromFavorites": "Remove {name} from favorites",
     "listView": "List view",
     "mapView": "Map view",
     "searchPlaceholder": "Search airports…",
@@ -170,6 +170,40 @@
   "favoritesPage": {
     "title": "My Favorites",
     "empty": "You haven't favorited anything yet. Browse airports, products, or brands and tap the star to save them here."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNav": "Main navigation",
+    "accountMenu": "Account menu, {username}",
+    "newPhotoPreview": "Preview of the photo you chose",
+    "sightingPhoto": "Traveler photo {number} of {total}: {product}",
+    "someone": "someone",
+    "removed": "{name} was removed from your favorites.",
+    "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "mapLabel": "Map of airports",
+    "mapHelp": "Each pin is a button that opens the airport's name. Every airport on the map is also in the list view, which is easier to browse with a keyboard or screen reader.",
+    "skipMap": "Skip the map",
+    "loadingMap": "Loading map…",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "closePopup": "Close"
+  },
+  "pageTitles": {
+    "landing": "Duty Hunter — Track Duty-Free Finds at Airports Worldwide",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "checkEmail": "Check Your Email",
+    "forgotPassword": "Forgot Password",
+    "resetPassword": "Reset Password",
+    "home": "Your Feed",
+    "products": "Products",
+    "brands": "Brands",
+    "airports": "Airports",
+    "airportMap": "Airport Map",
+    "favorites": "My Favorites",
+    "newSighting": "Report a Sighting",
+    "editProfile": "Edit Profile",
+    "demo": "What is Duty Hunter?"
   },
   "locations": {
     "Izmir": "Izmir",

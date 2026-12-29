@@ -91,28 +91,28 @@
     "map": {
       "title": "Esplora gli aeroporti",
       "description": "Sfoglia gli aeroporti di tutto il mondo su una mappa o in un elenco e aggiungi una stella a quelli sul tuo percorso.",
-      "alt": "Pagina degli aeroporti con una mappa del mondo piena di segnaposto"
+      "alt": "Pagina degli aeroporti in vista mappa: una mappa del mondo con segnaposto blu sugli aeroporti di tutti i continenti abitati, più fitti in Europa, Nord America e Medio Oriente."
     },
     "products": {
       "title": "Cerca nel catalogo",
       "description": "Cerca un prodotto per nome o marca e aggiungi una stella a quelli che vuoi seguire.",
-      "alt": "Pagina dei prodotti con una ricerca di whisky Yamazaki"
+      "alt": "Pagina dei prodotti con «Yamazaki» scritto nella ricerca. Il primo risultato è Suntory Yamazaki 12 Year Aged, con una bottiglia accanto alla scatola e un pulsante a stella per aggiungerlo ai preferiti."
     },
     "sighting": {
       "title": "Scopri dove è stato visto",
       "description": "Ogni prodotto mostra i suoi avvistamenti: l'aeroporto, il negozio e il terminal, la data e le eventuali foto o note aggiunte dal viaggiatore.",
-      "alt": "Avvistamenti di Sobranie Black Russians, con uno all'aeroporto George Bush Intercontinental"
+      "alt": "Pagina di Sobranie Black Russians con un avvistamento: iS Duty Free, terminal D, aeroporto George Bush Intercontinental. Include una foto, la nota «Duty Free above Amex Lounge» e la data 5 luglio 2026."
     },
     "report": {
       "title": "Segnala ciò che trovi",
       "description": "Hai trovato qualcosa? Scegli l'aeroporto, il negozio e il prodotto, aggiungi una foto o una nota se vuoi, e gli altri viaggiatori potranno vederlo.",
-      "alt": "Modulo di segnalazione compilato per l'aeroporto George Bush Intercontinental"
+      "alt": "Modulo di segnalazione compilato: aeroporto George Bush Intercontinental, iS Duty Free al terminal D vicino al gate D7, Sobranie Black Russians, la data e la nota «On the shelf next to the register». Sotto ci sono i pulsanti per aggiungere una foto e inviare."
     }
   },
   "airportsPage": {
     "title": "Aeroporti",
-    "addToFavorites": "Aggiungi ai preferiti",
-    "removeFromFavorites": "Rimuovi dai preferiti",
+    "addToFavorites": "Aggiungi {name} ai preferiti",
+    "removeFromFavorites": "Rimuovi {name} dai preferiti",
     "listView": "Vista elenco",
     "mapView": "Vista mappa",
     "searchPlaceholder": "Cerca aeroporti…",
@@ -170,6 +170,40 @@
   "favoritesPage": {
     "title": "I miei preferiti",
     "empty": "Non hai ancora aggiunto nulla ai preferiti. Sfoglia aeroporti, prodotti o marchi e tocca la stella per salvarli qui."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale",
+    "mainNav": "Navigazione principale",
+    "accountMenu": "Menu dell'account, {username}",
+    "newPhotoPreview": "Anteprima della foto scelta",
+    "sightingPhoto": "Foto di un viaggiatore {number} di {total}: {product}",
+    "someone": "qualcuno",
+    "removed": "{name} non è più tra i tuoi preferiti.",
+    "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
+    "mapLabel": "Mappa degli aeroporti",
+    "mapHelp": "Ogni segnaposto è un pulsante che mostra il nome dell'aeroporto. Tutti gli aeroporti della mappa sono anche nella vista elenco, più facile da usare con la tastiera o uno screen reader.",
+    "skipMap": "Salta la mappa",
+    "loadingMap": "Caricamento della mappa…",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "closePopup": "Chiudi"
+  },
+  "pageTitles": {
+    "landing": "Duty Hunter — Scoperte duty-free negli aeroporti di tutto il mondo",
+    "login": "Accedi",
+    "signup": "Registrati",
+    "checkEmail": "Controlla la tua e-mail",
+    "forgotPassword": "Password dimenticata",
+    "resetPassword": "Reimposta password",
+    "home": "Il tuo feed",
+    "products": "Prodotti",
+    "brands": "Marchi",
+    "airports": "Aeroporti",
+    "airportMap": "Mappa degli aeroporti",
+    "favorites": "I miei preferiti",
+    "newSighting": "Segnala un avvistamento",
+    "editProfile": "Modifica profilo",
+    "demo": "Cos'è Duty Hunter?"
   },
   "locations": {
     "Izmir": "Smirne",

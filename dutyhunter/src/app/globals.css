@@ -4,6 +4,16 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Text and control colors that keep at least 4.5:1 (text) or 3:1 (borders,
+     icons) contrast on the page background in both color schemes. */
+  --muted: #5c5c5c;
+  --soft: #404040;
+  --danger: #b91c1c;
+  --star: #a16207;
+  --control-border: #767676;
+  --focus: #3b82f6;
+  /* Lets the browser match native pickers and menus to the color scheme. */
+  color-scheme: light dark;
 }
 
 @theme inline {
@@ -17,6 +27,10 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --muted: #a3a3a3;
+    --soft: #cccccc;
+    --danger: #f87171;
+    --star: #facc15;
   }
 }
 
@@ -24,6 +38,44 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Always show where keyboard focus is. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* These only take focus from scripts and skip links, so they need no ring. */
+main:focus,
+h1:focus,
+.skip-target:focus {
+  outline: none;
+}
+
+/* Hidden until reached with the Tab key. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* A real link whose click area covers the whole card. The card needs
+   position: relative, and other controls in it a higher z-index. */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 /* Fix: Tailwind's preflight (img { max-width: 100%; height: auto; })

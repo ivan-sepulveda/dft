@@ -19,7 +19,9 @@ export default async function NotFound() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
           {t('notFoundTitle')}
         </h1>
-        <p style={{ fontSize: '15px', color: '#666', marginBottom: '24px' }}>{t('notFoundBody')}</p>
+        <p style={{ fontSize: '15px', color: 'var(--muted)', marginBottom: '24px' }}>
+          {t('notFoundBody')}
+        </p>
         <Link href="/" style={homeLinkStyle}>
           {t('backHome')}
         </Link>

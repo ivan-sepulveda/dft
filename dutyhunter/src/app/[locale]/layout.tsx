@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
@@ -43,6 +43,7 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages()
+  const t = await getTranslations('a11y')
 
   return (
     <html
@@ -51,8 +52,13 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
+          <a href="#main-content" className="skip-link">
+            {t('skipToContent')}
+          </a>
           <Navbar />
-          {children}
+          <main id="main-content" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
         </NextIntlClientProvider>
       </body>
     </html>

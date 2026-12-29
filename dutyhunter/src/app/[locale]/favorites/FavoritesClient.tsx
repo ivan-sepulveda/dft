@@ -2,9 +2,9 @@
 
 // Lists every airport, brand, and product the signed-in user has favorited,
 // each with a star button to remove it. Requires login, same as /home.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations, useMessages } from 'next-intl'
-import { useRouter } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { LocaleMessages } from '@/lib/localeMessages'
 
@@ -31,6 +31,7 @@ export default function FavoritesClient() {
   const router = useRouter()
   const supabase = createClient()
   const t = useTranslations('favoritesPage')
+  const tA11y = useTranslations('a11y')
   const tAirportsPage = useTranslations('airportsPage')
   const tProductsPage = useTranslations('productsPage')
   const tBrandsPage = useTranslations('brandsPage')
@@ -44,6 +45,8 @@ export default function FavoritesClient() {
   const [airports, setAirports] = useState<FavoriteAirport[]>([])
   const [brands, setBrands] = useState<FavoriteBrand[]>([])
   const [products, setProducts] = useState<FavoriteProduct[]>([])
+  const [removedName, setRemovedName] = useState('')
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     async function checkAuth() {
@@ -107,8 +110,16 @@ export default function FavoritesClient() {
     loadFavorites()
   }, [userId])
 
-  async function removeFavoriteAirport(airportId: string) {
+  // Removing a favorite also removes the button that was just pressed, so say
+  // what happened and move focus somewhere that still exists.
+  function confirmRemoval(name: string) {
+    setRemovedName(name)
+    headingRef.current?.focus()
+  }
+
+  async function removeFavoriteAirport(airportId: string, name: string) {
     if (!userId) return
+    confirmRemoval(name)
     setAirports((prev) => prev.filter((a) => a.id !== airportId))
 
     const { error } = await supabase
@@ -119,13 +130,15 @@ export default function FavoritesClient() {
 
     if (error) {
       console.error('Failed to remove favorite airport:', error.message)
+      setRemovedName('')
       const result = await fetchFavorites(userId)
       setAirports(result.airports)
     }
   }
 
-  async function removeFavoriteBrand(brandId: string) {
+  async function removeFavoriteBrand(brandId: string, name: string) {
     if (!userId) return
+    confirmRemoval(name)
     setBrands((prev) => prev.filter((b) => b.id !== brandId))
 
     const { error } = await supabase
@@ -136,13 +149,15 @@ export default function FavoritesClient() {
 
     if (error) {
       console.error('Failed to remove favorite brand:', error.message)
+      setRemovedName('')
       const result = await fetchFavorites(userId)
       setBrands(result.brands)
     }
   }
 
-  async function removeFavoriteProduct(productId: string) {
+  async function removeFavoriteProduct(productId: string, name: string) {
     if (!userId) return
+    confirmRemoval(name)
     setProducts((prev) => prev.filter((p) => p.id !== productId))
 
     const { error } = await supabase
@@ -153,6 +168,7 @@ export default function FavoritesClient() {
 
     if (error) {
       console.error('Failed to remove favorite product:', error.message)
+      setRemovedName('')
       const result = await fetchFavorites(userId)
       setProducts(result.products)
     }
@@ -165,10 +181,19 @@ export default function FavoritesClient() {
 
   return (
     <div style={{ padding: '32px', maxWidth: '600px', margin: '0 auto' }}>
-      <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '24px' }}>{t('title')}</h1>
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        style={{ fontSize: '24px', fontWeight: 600, marginBottom: '24px' }}
+      >
+        {t('title')}
+      </h1>
+      <p role="status" className="sr-only">
+        {removedName ? tA11y('removed', { name: removedName }) : ''}
+      </p>
 
       {loading ? null : hasNoFavorites ? (
-        <p style={{ fontSize: '14px', color: '#888' }}>{t('empty')}</p>
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('empty')}</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           {airports.length > 0 && (
@@ -176,9 +201,9 @@ export default function FavoritesClient() {
               <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px' }}>
                 {tAirportsPage('title')}
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {airports.map((airport) => (
-                  <div
+                  <li
                     key={airport.id}
                     style={{
                       display: 'flex',
@@ -188,29 +213,27 @@ export default function FavoritesClient() {
                       padding: '14px 16px',
                       border: '1px solid #333',
                       borderRadius: '8px',
-                      cursor: 'pointer',
+                      position: 'relative',
                     }}
-                    onClick={() => router.push(`/airports/${airport.id}`)}
                   >
-                    <div>
+                    <Link href={`/airports/${airport.id}`} prefetch={false} className="card-link">
                       <strong>{airport.iata_code}</strong> — {airport.airport_name}
                       {airport.city ? ` — ${tLocation(airport.city)}` : ''}
-                    </div>
+                    </Link>
 
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        removeFavoriteAirport(airport.id)
-                      }}
-                      aria-label={tAirportsPage('removeFromFavorites')}
+                      onClick={() => removeFavoriteAirport(airport.id, airport.airport_name)}
+                      aria-label={tAirportsPage('removeFromFavorites', {
+                        name: airport.airport_name,
+                      })}
                       style={starButtonStyle}
                     >
                       ★
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
 
@@ -219,9 +242,9 @@ export default function FavoritesClient() {
               <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px' }}>
                 {tBrandsPage('title')}
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {brands.map((brand) => (
-                  <div
+                  <li
                     key={brand.id}
                     style={{
                       display: 'flex',
@@ -237,15 +260,15 @@ export default function FavoritesClient() {
 
                     <button
                       type="button"
-                      onClick={() => removeFavoriteBrand(brand.id)}
-                      aria-label={tAirportsPage('removeFromFavorites')}
+                      onClick={() => removeFavoriteBrand(brand.id, brand.name)}
+                      aria-label={tAirportsPage('removeFromFavorites', { name: brand.name })}
                       style={starButtonStyle}
                     >
                       ★
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
 
@@ -254,9 +277,9 @@ export default function FavoritesClient() {
               <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px' }}>
                 {tProductsPage('title')}
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {products.map((product) => (
-                  <div
+                  <li
                     key={product.id}
                     style={{
                       display: 'flex',
@@ -266,30 +289,28 @@ export default function FavoritesClient() {
                       padding: '14px 16px',
                       border: '1px solid #333',
                       borderRadius: '8px',
-                      cursor: 'pointer',
+                      position: 'relative',
                     }}
-                    onClick={() => router.push(`/products/${product.id}`)}
                   >
-                    <div>
+                    <Link href={`/products/${product.id}`} prefetch={false} className="card-link">
                       {product.brands?.name ? `${product.brands.name} — ` : ''}
                       {product.product_line}
                       {product.variant ? ` (${product.variant})` : ''}
-                    </div>
+                    </Link>
 
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        removeFavoriteProduct(product.id)
-                      }}
-                      aria-label={tAirportsPage('removeFromFavorites')}
+                      onClick={() => removeFavoriteProduct(product.id, product.product_line)}
+                      aria-label={tAirportsPage('removeFromFavorites', {
+                        name: product.product_line,
+                      })}
                       style={starButtonStyle}
                     >
                       ★
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
         </div>
@@ -304,7 +325,9 @@ const starButtonStyle: React.CSSProperties = {
   padding: '4px',
   cursor: 'pointer',
   fontSize: '20px',
-  color: '#facc15',
+  color: 'var(--star)',
+  position: 'relative',
+  zIndex: 1,
   lineHeight: 1,
   flexShrink: 0,
 }

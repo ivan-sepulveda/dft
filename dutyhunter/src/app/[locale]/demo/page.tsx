@@ -9,10 +9,13 @@ import productsShot from './products.png'
 import reportShot from './report.png'
 import sightingShot from './sighting.png'
 
-export const metadata: Metadata = {
-  title: 'What is Duty Hunter? | Duty Hunter',
-  description:
-    'See how Duty Hunter helps travelers find and report duty-free products at airports around the world.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles')
+  return {
+    title: `${t('demo')} | Duty Hunter`,
+    description:
+      'See how Duty Hunter helps travelers find and report duty-free products at airports around the world.',
+  }
 }
 
 const SCREENS = [
@@ -27,9 +30,9 @@ export default async function DemoPage() {
   const tAuth = await getTranslations('auth')
 
   return (
-    <main style={{ width: '100%', maxWidth: '760px', margin: '0 auto', padding: '48px 24px' }}>
+    <div style={{ width: '100%', maxWidth: '760px', margin: '0 auto', padding: '48px 24px' }}>
       <h1 style={{ fontSize: '32px', fontWeight: 700, marginBottom: '16px' }}>{t('title')}</h1>
-      <p style={{ fontSize: '17px', color: '#888', lineHeight: 1.6, marginBottom: '48px' }}>
+      <p style={{ fontSize: '17px', color: 'var(--muted)', lineHeight: 1.6, marginBottom: '48px' }}>
         {t('intro')}
       </p>
 
@@ -51,7 +54,7 @@ export default async function DemoPage() {
             <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '6px' }}>
               {t(`${key}.title`)}
             </h2>
-            <p style={{ fontSize: '15px', color: '#888', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '15px', color: 'var(--muted)', lineHeight: 1.6 }}>
               {t(`${key}.description`)}
             </p>
           </figcaption>
@@ -76,6 +79,6 @@ export default async function DemoPage() {
           {tAuth('signupTitle')}
         </Link>
       </div>
-    </main>
+    </div>
   )
 }
