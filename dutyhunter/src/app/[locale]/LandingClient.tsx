@@ -82,6 +82,21 @@ export default function LandingClient() {
           >
             {tAuth('signupTitle')}
           </Link>
+          <Link
+            href="/demo"
+            style={{
+              padding: '12px 24px',
+              fontSize: '15px',
+              fontWeight: 600,
+              color: '#111',
+              background: '#fff',
+              border: '1px solid #d4d4d4',
+              borderRadius: '8px',
+              textDecoration: 'none',
+            }}
+          >
+            {tWelcome('demoLink')}
+          </Link>
         </div>
       </div>
     </main>

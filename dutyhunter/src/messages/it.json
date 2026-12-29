@@ -82,7 +82,27 @@
   },
   "welcome": {
     "title": "Benvenuto su Duty Hunter",
-    "subtitle": "Viaggiatori che si aiutano a vicenda a trovare sigarette, whisky e profumi rari nei negozi duty-free di tutto il mondo."
+    "subtitle": "Viaggiatori che si aiutano a vicenda a trovare sigarette, whisky e profumi rari nei negozi duty-free di tutto il mondo.",
+    "demoLink": "Demo: cos'è Duty Hunter?"
+  },
+  "demo": {
+    "title": "Cos'è Duty Hunter?",
+    "intro": "Alcune sigarette, whisky e profumi sono difficili da trovare al di fuori di pochi negozi duty-free. Su Duty Hunter i viaggiatori si dicono in quale aeroporto, terminal e negozio li hanno visti.",
+    "products": {
+      "title": "Cerca nel catalogo",
+      "description": "Cerca un prodotto per nome o marca e aggiungi una stella a quelli che vuoi seguire.",
+      "alt": "Pagina dei prodotti con una ricerca di whisky Yamazaki"
+    },
+    "sighting": {
+      "title": "Scopri dove è stato visto",
+      "description": "Ogni prodotto mostra i suoi avvistamenti: l'aeroporto, il negozio e il terminal, la data e le eventuali foto o note aggiunte dal viaggiatore.",
+      "alt": "Avvistamenti di Sobranie Black Russians, con uno all'aeroporto George Bush Intercontinental"
+    },
+    "report": {
+      "title": "Segnala ciò che trovi",
+      "description": "Hai trovato qualcosa? Scegli l'aeroporto, il negozio e il prodotto, aggiungi una foto o una nota se vuoi, e gli altri viaggiatori potranno vederlo.",
+      "alt": "Modulo di segnalazione compilato per l'aeroporto George Bush Intercontinental"
+    }
   },
   "airportsPage": {
     "title": "Aeroporti",
