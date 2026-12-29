@@ -85,7 +85,9 @@ export default function SignUpClient() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '4px' }}>
           {tAuth('signupTitle')}
         </h1>
-        <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>{tAuth('subtitle')}</p>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '24px' }}>
+          {tAuth('subtitle')}
+        </p>
 
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: '16px' }}>
@@ -103,6 +105,7 @@ export default function SignUpClient() {
             <input
               id="username"
               type="text"
+              autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
@@ -125,6 +128,7 @@ export default function SignUpClient() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -148,6 +152,8 @@ export default function SignUpClient() {
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                aria-describedby="password-hint"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={6}
@@ -167,14 +173,17 @@ export default function SignUpClient() {
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: '13px',
-                  color: '#888',
+                  color: 'var(--muted)',
                   padding: '4px',
                 }}
               >
                 {showPassword ? '🙈' : '👁️'}
               </button>
             </div>
-            <p style={{ fontSize: '12px', color: '#888', marginTop: '4px' }}>
+            <p
+              id="password-hint"
+              style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}
+            >
               {tAuth('passwordHint')}
             </p>
           </div>
@@ -224,8 +233,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
-  outline: 'none',
 }

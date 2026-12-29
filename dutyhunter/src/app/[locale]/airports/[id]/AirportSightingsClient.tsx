@@ -6,8 +6,8 @@ import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
+import SightingPhotos from '@/components/SightingPhotos'
 import { BUCKETS } from '@/lib/supabase/config'
-import Image from 'next/image'
 
 type SightingPhoto = {
   id: string
@@ -39,12 +39,22 @@ type Sighting = {
   } | null
 }
 
+function productName({ products }: Sighting) {
+  if (!products) return ''
+  const brand = products.brands?.name ? `${products.brands.name} — ` : ''
+  const variant = products.variant ? ` (${products.variant})` : ''
+  return `${brand}${products.product_line}${variant}`
+}
+
 export default function AirportSightingsClient() {
   const params = useParams()
   const airportId = params.id as string
   const supabase = createClient()
   const t = useTranslations('airportSightings')
   const tFeed = useTranslations('feed')
+  const tSightings = useTranslations('sightings')
+  const tA11y = useTranslations('a11y')
+  const tErrors = useTranslations('errors')
 
   const [airport, setAirport] = useState<Airport | null>(null)
   const [sightings, setSightings] = useState<Sighting[]>([])
@@ -166,20 +176,21 @@ export default function AirportSightingsClient() {
 
   return (
     <div style={{ padding: '32px', maxWidth: '640px', margin: '0 auto' }}>
-      <Link href="/airports" style={{ fontSize: '13px', color: '#888' }}>
-        ← {t('backToAirports')}
+      <Link href="/airports" style={{ fontSize: '13px', color: 'var(--muted)' }}>
+        <span aria-hidden="true">← </span>
+        {t('backToAirports')}
       </Link>
 
       <h1 style={{ fontSize: '24px', fontWeight: 600, margin: '12px 0 24px' }}>
-        {airport ? `${airport.iata_code} — ${airport.airport_name}` : '...'}
+        {airport ? `${airport.iata_code} — ${airport.airport_name}` : tErrors('loading')}
       </h1>
 
       {loading ? null : sightings.length === 0 ? (
-        <p style={{ fontSize: '14px', color: '#888' }}>{t('empty')}</p>
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('empty')}</p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {sightings.map((sighting) => (
-            <div
+            <li
               key={sighting.id}
               style={{
                 border: '1px solid #333',
@@ -187,56 +198,30 @@ export default function AirportSightingsClient() {
                 padding: '16px',
               }}
             >
-              <div style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px' }}>
-                {sighting.products?.brands?.name ? `${sighting.products.brands.name} — ` : ''}
-                {sighting.products?.product_line}
-                {sighting.products?.variant ? ` (${sighting.products.variant})` : ''}
+              <h2 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px' }}>
+                {productName(sighting)}
+              </h2>
+
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '8px' }}>
+                {sighting.stores?.store_name ?? tSightings('dutyFreeFallback')} (
+                {tSightings('terminal')} {sighting.stores?.terminal})
               </div>
 
-              <div style={{ fontSize: '13px', color: '#aaa', marginBottom: '8px' }}>
-                {sighting.stores?.store_name ?? 'Duty free'} (Terminal {sighting.stores?.terminal})
-              </div>
-
-              {photoUrls[sighting.id] && photoUrls[sighting.id].length > 0 && (
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: '8px',
-                    overflowX: 'auto',
-                    marginBottom: '8px',
-                  }}
-                >
-                  {photoUrls[sighting.id].map((url, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        position: 'relative',
-                        width: '100px',
-                        height: '100px',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Image src={url} alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
-                    </div>
-                  ))}
-                </div>
-              )}
+              <SightingPhotos urls={photoUrls[sighting.id]} product={productName(sighting)} />
 
               {sighting.notes && (
-                <p style={{ fontSize: '14px', color: '#ccc', marginBottom: '8px' }}>
+                <p style={{ fontSize: '14px', color: 'var(--soft)', marginBottom: '8px' }}>
                   {sighting.notes}
                 </p>
               )}
 
-              <div style={{ fontSize: '12px', color: '#888' }}>
-                {tFeed('reportedBy')} {usernames[sighting.user_id] ?? 'someone'} · {tFeed('seenOn')}{' '}
-                {new Date(sighting.seen_at).toLocaleDateString()}
+              <div style={{ fontSize: '12px', color: 'var(--muted)' }}>
+                {tFeed('reportedBy')} {usernames[sighting.user_id] ?? tA11y('someone')} ·{' '}
+                {tFeed('seenOn')} {new Date(sighting.seen_at).toLocaleDateString()}
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   )

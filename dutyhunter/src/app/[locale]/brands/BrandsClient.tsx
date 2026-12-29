@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
+import SearchField from '@/components/SearchField'
 import { normalizeForSearch } from '@/lib/normalizeForSearch'
 
 type Brand = {
@@ -14,6 +15,7 @@ type Brand = {
 export default function BrandsClient() {
   const supabase = createClient()
   const t = useTranslations('brandsPage')
+  const tAirportsPage = useTranslations('airportsPage')
 
   const [brands, setBrands] = useState<Brand[]>([])
   const [searchText, setSearchText] = useState('')
@@ -112,35 +114,21 @@ export default function BrandsClient() {
     <div style={{ padding: '32px', maxWidth: '600px', margin: '0 auto' }}>
       <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '24px' }}>{t('title')}</h1>
 
-      <div style={{ marginBottom: '16px' }}>
-        <div style={{ marginBottom: '16px' }}>
-          <input
-            type="text"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            placeholder={t('searchPlaceholder')}
-            style={{
-              width: '100%',
-              padding: '10px 12px',
-              fontSize: '15px',
-              border: '1px solid #333',
-              borderRadius: '8px',
-              boxSizing: 'border-box',
-              background: '#1a1a1a',
-              color: '#fff',
-            }}
-          />
-        </div>
-      </div>
+      <SearchField
+        label={t('searchPlaceholder')}
+        value={searchText}
+        onChange={setSearchText}
+        resultCount={displayedBrands.length}
+      />
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        {displayedBrands.length === 0 ? (
-          <p style={{ fontSize: '14px', color: '#888' }}>{t('noResults')}</p>
-        ) : (
-          displayedBrands.map((brand) => {
+      {displayedBrands.length === 0 ? (
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('noResults')}</p>
+      ) : (
+        <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {displayedBrands.map((brand) => {
             const isFavorite = favoriteIds.has(brand.id)
             return (
-              <div
+              <li
                 key={brand.id}
                 style={{
                   display: 'flex',
@@ -158,25 +146,27 @@ export default function BrandsClient() {
                   type="button"
                   onClick={() => toggleFavorite(brand.id)}
                   disabled={!userId}
-                  aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                  aria-label={tAirportsPage(isFavorite ? 'removeFromFavorites' : 'addToFavorites', {
+                    name: brand.name,
+                  })}
                   style={{
                     background: 'none',
                     border: 'none',
                     padding: '4px',
                     cursor: userId ? 'pointer' : 'default',
                     fontSize: '20px',
-                    color: isFavorite ? '#facc15' : '#666',
+                    color: isFavorite ? 'var(--star)' : 'var(--muted)',
                     lineHeight: 1,
                     flexShrink: 0,
                   }}
                 >
                   {isFavorite ? '★' : '☆'}
                 </button>
-              </div>
+              </li>
             )
-          })
-        )}
-      </div>
+          })}
+        </ul>
+      )}
     </div>
   )
 }

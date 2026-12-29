@@ -6,24 +6,29 @@ import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { useMessages } from 'next-intl'
-import type { LocaleMessages } from '@/lib/localeMessages'
 
-const AirportsMap = dynamic(() => import('@/components/AirportsMap'), {
-  ssr: false,
-  loading: () => (
+function MapLoading() {
+  const t = useTranslations('a11y')
+
+  return (
     <div
+      role="status"
       style={{
         height: '600px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#888',
+        color: 'var(--muted)',
       }}
     >
-      Loading map…
+      {t('loadingMap')}
     </div>
-  ),
+  )
+}
+
+const AirportsMap = dynamic(() => import('@/components/AirportsMap'), {
+  ssr: false,
+  loading: MapLoading,
 })
 
 type Airport = {
@@ -39,8 +44,6 @@ export default function AirportsMapClient() {
   const supabase = createClient()
   const t = useTranslations('airportsPage')
   const pathname = usePathname()
-  const messages = useMessages() as unknown as LocaleMessages
-  const tLocation = (city: string) => messages.locations?.[city] ?? city
   const [airports, setAirports] = useState<Airport[]>([])
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set())
   const [userId, setUserId] = useState<string | null>(null)
@@ -149,6 +152,7 @@ export default function AirportsMapClient() {
       <div style={{ display: 'flex', gap: '8px', marginBottom: '24px' }}>
         <Link
           href="/airports"
+          aria-current={isListView ? 'page' : undefined}
           style={{
             padding: '8px 16px',
             fontSize: '14px',
@@ -156,7 +160,7 @@ export default function AirportsMapClient() {
             borderRadius: '8px',
             border: '1px solid #333',
             background: isListView ? '#111' : 'transparent',
-            color: isListView ? '#fff' : '#ccc',
+            color: isListView ? '#fff' : 'var(--soft)',
             textDecoration: 'none',
             display: 'inline-block',
           }}
@@ -165,6 +169,7 @@ export default function AirportsMapClient() {
         </Link>
         <Link
           href="/airports/map"
+          aria-current={isMapView ? 'page' : undefined}
           style={{
             padding: '8px 16px',
             fontSize: '14px',
@@ -172,7 +177,7 @@ export default function AirportsMapClient() {
             borderRadius: '8px',
             border: '1px solid #333',
             background: isMapView ? '#111' : 'transparent',
-            color: isMapView ? '#fff' : '#ccc',
+            color: isMapView ? '#fff' : 'var(--soft)',
             textDecoration: 'none',
             display: 'inline-block',
           }}
@@ -186,8 +191,6 @@ export default function AirportsMapClient() {
         favoriteIds={favoriteIds}
         onToggleFavorite={toggleFavorite}
         canFavorite={!!userId}
-        addLabel={t('addToFavorites')}
-        removeLabel={t('removeFromFavorites')}
       />
     </div>
   )

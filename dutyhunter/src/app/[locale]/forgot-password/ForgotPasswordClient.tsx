@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import FocusHeading from '@/components/FocusHeading'
 import { createClient } from '@/lib/supabase/client'
 
 export default function ForgotPasswordClient() {
@@ -47,10 +48,10 @@ export default function ForgotPasswordClient() {
         }}
       >
         <div style={{ maxWidth: '400px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
+          <FocusHeading style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
             {t('resetEmailSentTitle')}
-          </h1>
-          <p style={{ fontSize: '15px', color: '#666' }}>{t('resetEmailSentBody')}</p>
+          </FocusHeading>
+          <p style={{ fontSize: '15px', color: 'var(--muted)' }}>{t('resetEmailSentBody')}</p>
         </div>
       </div>
     )
@@ -79,7 +80,7 @@ export default function ForgotPasswordClient() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '4px' }}>
           {t('forgotPasswordTitle')}
         </h1>
-        <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '24px' }}>
           {t('forgotPasswordSubtitle')}
         </p>
 
@@ -99,6 +100,7 @@ export default function ForgotPasswordClient() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -143,8 +145,15 @@ export default function ForgotPasswordClient() {
           </button>
         </form>
 
-        <p style={{ fontSize: '13px', color: '#888', marginTop: '16px', textAlign: 'center' }}>
-          <Link href="/login" style={{ color: '#888' }}>
+        <p
+          style={{
+            fontSize: '13px',
+            color: 'var(--muted)',
+            marginTop: '16px',
+            textAlign: 'center',
+          }}
+        >
+          <Link href="/login" style={{ color: 'var(--muted)' }}>
             {t('backToLogin')}
           </Link>
         </p>
@@ -157,7 +166,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
 }

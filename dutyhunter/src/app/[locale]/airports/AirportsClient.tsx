@@ -3,9 +3,10 @@
 // Airports list page, with search and favoriting.
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { useMessages } from 'next-intl'
+import SearchField from '@/components/SearchField'
 import { normalizeForSearch } from '@/lib/normalizeForSearch'
 import type { LocaleMessages } from '@/lib/localeMessages'
 
@@ -21,8 +22,6 @@ export default function AirportsClient() {
   const supabase = createClient()
   const t = useTranslations('airportsPage')
   const pathname = usePathname()
-
-  const router = useRouter()
 
   const [airports, setAirports] = useState<Airport[]>([])
   const [searchText, setSearchText] = useState('')
@@ -138,6 +137,7 @@ export default function AirportsClient() {
       <div style={{ display: 'flex', gap: '8px', marginBottom: '24px' }}>
         <Link
           href="/airports"
+          aria-current={isListView ? 'page' : undefined}
           style={{
             padding: '8px 16px',
             fontSize: '14px',
@@ -145,7 +145,7 @@ export default function AirportsClient() {
             borderRadius: '8px',
             border: '1px solid #333',
             background: isListView ? '#111' : 'transparent',
-            color: isListView ? '#fff' : '#ccc',
+            color: isListView ? '#fff' : 'var(--soft)',
             textDecoration: 'none',
             display: 'inline-block',
           }}
@@ -154,6 +154,7 @@ export default function AirportsClient() {
         </Link>
         <Link
           href="/airports/map"
+          aria-current={isMapView ? 'page' : undefined}
           style={{
             padding: '8px 16px',
             fontSize: '14px',
@@ -161,7 +162,7 @@ export default function AirportsClient() {
             borderRadius: '8px',
             border: '1px solid #333',
             background: isMapView ? '#111' : 'transparent',
-            color: isMapView ? '#fff' : '#ccc',
+            color: isMapView ? '#fff' : 'var(--soft)',
             textDecoration: 'none',
             display: 'inline-block',
           }}
@@ -170,33 +171,21 @@ export default function AirportsClient() {
         </Link>
       </div>
 
-      <div style={{ marginBottom: '16px' }}>
-        <input
-          type="text"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          placeholder={t('searchPlaceholder')}
-          style={{
-            width: '100%',
-            padding: '10px 12px',
-            fontSize: '15px',
-            border: '1px solid #333',
-            borderRadius: '8px',
-            boxSizing: 'border-box',
-            background: '#1a1a1a',
-            color: '#fff',
-          }}
-        />
-      </div>
+      <SearchField
+        label={t('searchPlaceholder')}
+        value={searchText}
+        onChange={setSearchText}
+        resultCount={displayedAirports.length}
+      />
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        {displayedAirports.length === 0 ? (
-          <p style={{ fontSize: '14px', color: '#888' }}>{t('noResults')}</p>
-        ) : (
-          displayedAirports.map((airport) => {
+      {displayedAirports.length === 0 ? (
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('noResults')}</p>
+      ) : (
+        <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {displayedAirports.map((airport) => {
             const isFavorite = favoriteIds.has(airport.id)
             return (
-              <div
+              <li
                 key={airport.id}
                 style={{
                   display: 'flex',
@@ -206,41 +195,41 @@ export default function AirportsClient() {
                   padding: '14px 16px',
                   border: '1px solid #333',
                   borderRadius: '8px',
-                  cursor: 'pointer',
+                  position: 'relative',
                 }}
-                onClick={() => router.push(`/airports/${airport.id}`)}
               >
-                <div>
+                <Link href={`/airports/${airport.id}`} prefetch={false} className="card-link">
                   <strong>{airport.iata_code}</strong> — {airport.airport_name}
                   {airport.city ? ` — ${tLocation(airport.city)}` : ''}
-                </div>
+                </Link>
 
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    toggleFavorite(airport.id)
-                  }}
+                  onClick={() => toggleFavorite(airport.id)}
                   disabled={!userId}
-                  aria-label={isFavorite ? t('removeFromFavorites') : t('addToFavorites')}
+                  aria-label={t(isFavorite ? 'removeFromFavorites' : 'addToFavorites', {
+                    name: airport.airport_name,
+                  })}
                   style={{
                     background: 'none',
                     border: 'none',
                     padding: '4px',
                     cursor: userId ? 'pointer' : 'default',
                     fontSize: '20px',
-                    color: isFavorite ? '#facc15' : '#666',
+                    color: isFavorite ? 'var(--star)' : 'var(--muted)',
+                    position: 'relative',
+                    zIndex: 1,
                     lineHeight: 1,
                     flexShrink: 0,
                   }}
                 >
                   {isFavorite ? '★' : '☆'}
                 </button>
-              </div>
+              </li>
             )
-          })
-        )}
-      </div>
+          })}
+        </ul>
+      )}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 // Top nav bar — browse/account menus when signed in, login/signup links when not.
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -9,13 +9,12 @@ import { createClient } from '@/lib/supabase/client'
 export default function Navbar() {
   const router = useRouter()
   const supabase = createClient()
+  const tA11y = useTranslations('a11y')
   const tNav = useTranslations('nav')
   const tSightings = useTranslations('sightings')
   const tProfile = useTranslations('profile')
   const [username, setUsername] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [browseOpen, setBrowseOpen] = useState(false)
 
   useEffect(() => {
     async function loadUser() {
@@ -61,13 +60,13 @@ export default function Navbar() {
 
   async function handleSignOut() {
     await supabase.auth.signOut()
-    setMenuOpen(false)
     router.push('/login')
     router.refresh()
   }
 
   return (
     <nav
+      aria-label={tA11y('mainNav')}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -87,187 +86,50 @@ export default function Navbar() {
         </Link>
 
         {!loading && username && (
-          <div style={{ position: 'relative' }}>
-            <button
-              onClick={() => setBrowseOpen((open) => !open)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: 'none',
-                border: 'none',
-                fontSize: '14px',
-                fontWeight: 500,
-                cursor: 'pointer',
-                padding: '6px 10px',
-                borderRadius: '8px',
-                color: '#fff',
-              }}
-            >
-              {tNav('browse')} ▾
-            </button>
-
-            {browseOpen && (
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: '36px',
-                  background: '#fff',
-                  border: '1px solid #e5e5e5',
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-                  minWidth: '160px',
-                  overflow: 'hidden',
-                  zIndex: 10,
-                }}
-              >
-                <Link
-                  href="/products"
-                  onClick={() => setBrowseOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                  }}
-                >
-                  {tNav('products')}
-                </Link>
-                <Link
-                  href="/airports"
-                  onClick={() => setBrowseOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                    borderTop: '1px solid #f0f0f0',
-                  }}
-                >
-                  {tNav('airports')}
-                </Link>
-                <Link
-                  href="/brands"
-                  onClick={() => setBrowseOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                    borderTop: '1px solid #f0f0f0',
-                  }}
-                >
-                  {tNav('brands')}
-                </Link>
-              </div>
-            )}
-          </div>
+          <NavMenu label={tNav('browse')} align="left">
+            <Link href="/products" style={menuItemStyle}>
+              {tNav('products')}
+            </Link>
+            <Link href="/airports" style={menuItemStyle}>
+              {tNav('airports')}
+            </Link>
+            <Link href="/brands" style={menuItemStyle}>
+              {tNav('brands')}
+            </Link>
+          </NavMenu>
         )}
       </div>
 
       <div>
         {loading ? null : username ? (
-          <div style={{ position: 'relative' }}>
+          <NavMenu
+            label={username}
+            accessibleName={tA11y('accountMenu', { username })}
+            align="right"
+          >
+            <Link href="/sightings/new" style={menuItemStyle}>
+              {tSightings('newSighting')}
+            </Link>
+            <Link href="/favorites" style={menuItemStyle}>
+              {tNav('favorites')}
+            </Link>
+            <Link href="/profile/edit" style={menuItemStyle}>
+              {tProfile('editProfileLink')}
+            </Link>
             <button
-              onClick={() => setMenuOpen((open) => !open)}
+              type="button"
+              onClick={handleSignOut}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: 'none',
-                border: 'none',
-                fontSize: '14px',
-                fontWeight: 500,
+                ...menuItemStyle,
+                width: '100%',
+                textAlign: 'left',
                 cursor: 'pointer',
-                padding: '6px 10px',
-                borderRadius: '8px',
-                color: '#fff',
+                color: '#b91c1c',
               }}
             >
-              {username} ▾
+              {tNav('logout')}
             </button>
-
-            {menuOpen && (
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 0,
-                  top: '36px',
-                  background: '#fff',
-                  border: '1px solid #e5e5e5',
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-                  minWidth: '160px',
-                  overflow: 'hidden',
-                  zIndex: 10,
-                }}
-              >
-                <Link
-                  href="/sightings/new"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                  }}
-                >
-                  {tSightings('newSighting')}
-                </Link>
-
-                <Link
-                  href="/favorites"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                    borderTop: '1px solid #f0f0f0',
-                  }}
-                >
-                  {tNav('favorites')}
-                </Link>
-
-                <Link
-                  href="/profile/edit"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'block',
-                    padding: '10px 14px',
-                    fontSize: '14px',
-                    color: '#111',
-                    textDecoration: 'none',
-                    borderTop: '1px solid #f0f0f0',
-                  }}
-                >
-                  {tProfile('editProfileLink')}
-                </Link>
-                <button
-                  onClick={handleSignOut}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '10px 14px',
-                    background: 'none',
-                    border: 'none',
-                    borderTop: '1px solid #f0f0f0',
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                    color: '#b91c1c',
-                  }}
-                >
-                  {tNav('logout')}
-                </button>
-              </div>
-            )}
-          </div>
+          </NavMenu>
         ) : (
           <div style={{ display: 'flex', gap: '12px' }}>
             <Link href="/login" style={{ fontSize: '14px', color: '#fff' }}>
@@ -281,4 +143,103 @@ export default function Navbar() {
       </div>
     </nav>
   )
+}
+
+// Button that shows a list of links. Closes on Escape, on choosing an item,
+// and when focus or a click moves outside it.
+function NavMenu({
+  label,
+  accessibleName,
+  align,
+  children,
+}: {
+  label: string
+  accessibleName?: string
+  align: 'left' | 'right'
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    function handleOutside(e: Event) {
+      if (!containerRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handleOutside)
+    document.addEventListener('focusin', handleOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('focusin', handleOutside)
+    }
+  }, [open])
+
+  return (
+    <div
+      ref={containerRef}
+      style={{ position: 'relative' }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          setOpen(false)
+          buttonRef.current?.focus()
+        }
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        aria-label={accessibleName}
+        onClick={() => setOpen((prev) => !prev)}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          background: 'none',
+          border: 'none',
+          fontSize: '14px',
+          fontWeight: 500,
+          cursor: 'pointer',
+          padding: '6px 10px',
+          borderRadius: '8px',
+          color: '#fff',
+        }}
+      >
+        {label} <span aria-hidden="true">▾</span>
+      </button>
+
+      {open && (
+        <div
+          id={menuId}
+          onClick={() => setOpen(false)}
+          style={{
+            position: 'absolute',
+            [align]: 0,
+            top: '36px',
+            background: '#fff',
+            border: '1px solid #e5e5e5',
+            borderRadius: '8px',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
+            minWidth: '160px',
+            padding: '4px',
+            zIndex: 1100,
+          }}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const menuItemStyle: React.CSSProperties = {
+  display: 'block',
+  padding: '10px 14px',
+  fontSize: '14px',
+  color: '#111',
+  textDecoration: 'none',
 }

@@ -4,8 +4,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
-import { Link, useRouter } from '@/i18n/navigation'
-import { normalizeForSearch } from '@/lib/normalizeForSearch'
+import { Link } from '@/i18n/navigation'
+import SearchField from '@/components/SearchField'
 import Image from 'next/image'
 
 type Product = {
@@ -20,7 +20,6 @@ export default function ProductsClient() {
   const supabase = createClient()
   const t = useTranslations('productsPage')
   const tAirportsPage = useTranslations('airportsPage')
-  const router = useRouter()
   const [products, setProducts] = useState<Product[]>([])
   const [searchText, setSearchText] = useState('')
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set())
@@ -123,50 +122,36 @@ export default function ProductsClient() {
     <div style={{ padding: '32px', maxWidth: '700px', margin: '0 auto' }}>
       <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '24px' }}>{t('title')}</h1>
 
-      <div style={{ marginBottom: '16px' }}>
-        <div style={{ marginBottom: '16px' }}>
-          <input
-            type="text"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            placeholder={t('searchPlaceholder')}
-            style={{
-              width: '100%',
-              padding: '10px 12px',
-              fontSize: '15px',
-              border: '1px solid #333',
-              borderRadius: '8px',
-              boxSizing: 'border-box',
-              background: '#1a1a1a',
-              color: '#fff',
-            }}
-          />
-        </div>
-      </div>
+      <SearchField
+        label={t('searchPlaceholder')}
+        value={searchText}
+        onChange={setSearchText}
+        resultCount={displayedProducts.length}
+      />
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-          gap: '16px',
-        }}
-      >
-        {displayedProducts.length === 0 ? (
-          <p style={{ fontSize: '14px', color: '#888', gridColumn: '1 / -1' }}>{t('noResults')}</p>
-        ) : (
-          displayedProducts.map((product) => {
+      {displayedProducts.length === 0 ? (
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('noResults')}</p>
+      ) : (
+        <ul
+          role="list"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+            gap: '16px',
+          }}
+        >
+          {displayedProducts.map((product) => {
             const isFavorite = favoriteIds.has(product.id)
+            const name = `${product.product_line}${product.variant ? ` — ${product.variant}` : ''}`
             return (
-              <div
+              <li
                 key={product.id}
                 style={{
                   border: '1px solid #333',
                   borderRadius: '10px',
                   overflow: 'hidden',
                   position: 'relative',
-                  cursor: 'pointer',
                 }}
-                onClick={() => router.push(`/products/${product.id}`)}
               >
                 <div
                   style={{
@@ -182,32 +167,28 @@ export default function ProductsClient() {
                   {product.image_url ? (
                     <Image
                       src={product.image_url}
-                      alt={product.product_line}
+                      alt=""
                       fill
                       sizes="(max-width: 640px) 45vw, 200px"
                       style={{ objectFit: 'cover' }}
                     />
                   ) : (
-                    <span style={{ fontSize: '12px', color: '#666' }}>{t('noImage')}</span>
+                    <span style={{ fontSize: '12px', color: '#a3a3a3' }}>{t('noImage')}</span>
                   )}
                 </div>
 
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    toggleFavorite(product.id)
-                  }}
+                  onClick={() => toggleFavorite(product.id)}
                   disabled={!userId}
-                  aria-label={
-                    isFavorite
-                      ? tAirportsPage('removeFromFavorites')
-                      : tAirportsPage('addToFavorites')
-                  }
+                  aria-label={tAirportsPage(isFavorite ? 'removeFromFavorites' : 'addToFavorites', {
+                    name,
+                  })}
                   style={{
                     position: 'absolute',
                     top: '8px',
                     right: '8px',
+                    zIndex: 1,
                     background: 'rgba(0, 0, 0, 0.6)',
                     border: 'none',
                     borderRadius: '50%',
@@ -224,20 +205,22 @@ export default function ProductsClient() {
                   {isFavorite ? '★' : '☆'}
                 </button>
 
-                <div style={{ padding: '10px 12px' }}>
-                  <div style={{ fontSize: '13px', fontWeight: 600 }}>
+                <Link
+                  href={`/products/${product.id}`}
+                  prefetch={false}
+                  className="card-link"
+                  style={{ display: 'block', padding: '10px 12px', fontSize: '13px' }}
+                >
+                  <span style={{ display: 'block', fontWeight: 600 }}>
                     {product.brands?.name ?? ''}
-                  </div>
-                  <div style={{ fontSize: '13px', color: '#ccc' }}>
-                    {product.product_line}
-                    {product.variant ? ` — ${product.variant}` : ''}
-                  </div>
-                </div>
-              </div>
+                  </span>{' '}
+                  <span style={{ display: 'block', color: 'var(--soft)' }}>{name}</span>
+                </Link>
+              </li>
             )
-          })
-        )}
-      </div>
+          })}
+        </ul>
+      )}
     </div>
   )
 }

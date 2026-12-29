@@ -2,9 +2,12 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-export const metadata: Metadata = {
-  title: 'Check Your Email | Duty Hunter',
-  description: 'Confirm your email address to finish creating your account.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles')
+  return {
+    title: `${t('checkEmail')} | Duty Hunter`,
+    description: 'Confirm your email address to finish creating your account.',
+  }
 }
 
 export default async function CheckEmailPage() {
@@ -24,7 +27,7 @@ export default async function CheckEmailPage() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '12px' }}>
           {t('checkEmailTitle')}
         </h1>
-        <p style={{ fontSize: '15px', color: '#666' }}>{t('checkEmailBody')}</p>
+        <p style={{ fontSize: '15px', color: 'var(--muted)' }}>{t('checkEmailBody')}</p>
       </div>
     </div>
   )

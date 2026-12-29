@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/client'
+import SightingPhotos from '@/components/SightingPhotos'
 import { BUCKETS } from '@/lib/supabase/config'
-import Image from 'next/image'
 
 type Sighting = {
   id: string
@@ -35,10 +35,19 @@ type SightingPhoto = {
   storage_path: string
 }
 
+function productName({ products }: Sighting) {
+  if (!products) return ''
+  const brand = products.brands?.name ? `${products.brands.name} — ` : ''
+  const variant = products.variant ? ` (${products.variant})` : ''
+  return `${brand}${products.product_line}${variant}`
+}
+
 export default function HomeClient() {
   const router = useRouter()
   const supabase = createClient()
   const t = useTranslations('feed')
+  const tSightings = useTranslations('sightings')
+  const tA11y = useTranslations('a11y')
   const [usernames, setUsernames] = useState<Record<string, string>>({})
   const [checkingAuth, setCheckingAuth] = useState(true)
   const [sightings, setSightings] = useState<Sighting[]>([])
@@ -154,11 +163,11 @@ export default function HomeClient() {
       <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '24px' }}>{t('title')}</h1>
 
       {loading ? null : sightings.length === 0 ? (
-        <p style={{ fontSize: '14px', color: '#888' }}>{t('empty')}</p>
+        <p style={{ fontSize: '14px', color: 'var(--muted)' }}>{t('empty')}</p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {sightings.map((sighting) => (
-            <div
+            <li
               key={sighting.id}
               style={{
                 border: '1px solid #333',
@@ -166,58 +175,32 @@ export default function HomeClient() {
                 padding: '16px',
               }}
             >
-              <div style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px' }}>
-                {sighting.products?.brands?.name ? `${sighting.products.brands.name} — ` : ''}
-                {sighting.products?.product_line}
-                {sighting.products?.variant ? ` (${sighting.products.variant})` : ''}
-              </div>
+              <h2 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px' }}>
+                {productName(sighting)}
+              </h2>
 
-              <div style={{ fontSize: '13px', color: '#aaa', marginBottom: '8px' }}>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '8px' }}>
                 {sighting.stores?.airports?.iata_code} — {sighting.stores?.airports?.airport_name}
                 {' · '}
-                {sighting.stores?.store_name ?? 'Duty free'} (Terminal {sighting.stores?.terminal})
+                {sighting.stores?.store_name ?? tSightings('dutyFreeFallback')} (
+                {tSightings('terminal')} {sighting.stores?.terminal})
               </div>
 
-              {photoUrls[sighting.id] && photoUrls[sighting.id].length > 0 && (
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: '8px',
-                    overflowX: 'auto',
-                    marginBottom: '8px',
-                  }}
-                >
-                  {photoUrls[sighting.id].map((url, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        position: 'relative',
-                        width: '100px',
-                        height: '100px',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Image src={url} alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
-                    </div>
-                  ))}
-                </div>
-              )}
+              <SightingPhotos urls={photoUrls[sighting.id]} product={productName(sighting)} />
 
               {sighting.notes && (
-                <p style={{ fontSize: '14px', color: '#ccc', marginBottom: '8px' }}>
+                <p style={{ fontSize: '14px', color: 'var(--soft)', marginBottom: '8px' }}>
                   {sighting.notes}
                 </p>
               )}
 
-              <div style={{ fontSize: '12px', color: '#888' }}>
-                {t('reportedBy')} {usernames[sighting.user_id] ?? 'someone'} · {t('seenOn')}{' '}
+              <div style={{ fontSize: '12px', color: 'var(--muted)' }}>
+                {t('reportedBy')} {usernames[sighting.user_id] ?? tA11y('someone')} · {t('seenOn')}{' '}
                 {new Date(sighting.seen_at).toLocaleDateString()}
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <Link
@@ -234,7 +217,8 @@ export default function HomeClient() {
           textDecoration: 'none',
         }}
       >
-        + New sighting
+        <span aria-hidden="true">+ </span>
+        {tSightings('newSighting')}
       </Link>
     </div>
   )

@@ -1,5 +1,6 @@
 // Server wrapper for a single airport's sightings page — sets metadata, renders AirportSightingsClient.
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { createMetadataClient } from '@/lib/supabase/metadata'
 import AirportSightingsClient from './AirportSightingsClient'
 
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .single()
 
   if (!airport) {
-    return { title: 'Airports | Duty Hunter' }
+    const t = await getTranslations('pageTitles')
+    return { title: `${t('airports')} | Duty Hunter` }
   }
 
   return {

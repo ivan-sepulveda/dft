@@ -35,7 +35,7 @@ export default function LandingClient() {
   if (checkingAuth) return null
 
   return (
-    <main
+    <div
       style={{
         minHeight: '80vh',
         display: 'flex',
@@ -48,7 +48,9 @@ export default function LandingClient() {
         <h1 style={{ fontSize: '32px', fontWeight: 700, marginBottom: '16px' }}>
           {tWelcome('title')}
         </h1>
-        <p style={{ fontSize: '17px', color: '#888', lineHeight: 1.6, marginBottom: '32px' }}>
+        <p
+          style={{ fontSize: '17px', color: 'var(--muted)', lineHeight: 1.6, marginBottom: '32px' }}
+        >
           {tWelcome('subtitle')}
         </p>
 
@@ -99,6 +101,6 @@ export default function LandingClient() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

@@ -14,7 +14,7 @@ export default async function Loading() {
         padding: '32px',
       }}
     >
-      <p style={{ fontSize: '15px', color: '#666' }}>{t('loading')}</p>
+      <p style={{ fontSize: '15px', color: 'var(--muted)' }}>{t('loading')}</p>
     </div>
   )
 }

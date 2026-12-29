@@ -1,5 +1,6 @@
 // Server wrapper for a single product's sightings page — sets metadata, renders ProductSightingsClient.
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { createMetadataClient } from '@/lib/supabase/metadata'
 import ProductSightingsClient from './ProductSightingsClient'
 
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .single<ProductRow>()
 
   if (!product) {
-    return { title: 'Products | Duty Hunter' }
+    const t = await getTranslations('pageTitles')
+    return { title: `${t('products')} | Duty Hunter` }
   }
 
   const name = product.brands?.name

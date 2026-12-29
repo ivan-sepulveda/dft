@@ -21,8 +21,8 @@ type Product = { id: string; product_line: string; brands: { name: string } | nu
 export default function NewSightingClient() {
   const router = useRouter()
   const supabase = createClient()
+  const tA11y = useTranslations('a11y')
   const tSightings = useTranslations('sightings')
-  const tAuth = useTranslations('auth')
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [airports, setAirports] = useState<Airport[]>([])
@@ -218,8 +218,12 @@ export default function NewSightingClient() {
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>{tSightings('airportLabel')}</label>
+          <label htmlFor="airport" style={labelStyle}>
+            {tSightings('airportLabel')}
+          </label>
           <Combobox
+            id="airport"
+            required
             options={airports.map((a) => ({
               id: a.id,
               label: `${a.iata_code} — ${a.airport_name}`,
@@ -232,8 +236,11 @@ export default function NewSightingClient() {
         </div>
 
         <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>{tSightings('storeLabel')}</label>
+          <label htmlFor="store" style={labelStyle}>
+            {tSightings('storeLabel')}
+          </label>
           <select
+            id="store"
             value={storeId}
             onChange={(e) => setStoreId(e.target.value)}
             style={inputStyle}
@@ -254,8 +261,12 @@ export default function NewSightingClient() {
         </div>
 
         <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>{tSightings('productLabel')}</label>
+          <label htmlFor="product" style={labelStyle}>
+            {tSightings('productLabel')}
+          </label>
           <Combobox
+            id="product"
+            required
             options={products.map((p) => ({
               id: p.id,
               label: p.brands?.name ? `${p.brands.name} — ${p.product_line}` : p.product_line,
@@ -268,8 +279,11 @@ export default function NewSightingClient() {
         </div>
 
         <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>{tSightings('dateLabel')}</label>
+          <label htmlFor="seen-at" style={labelStyle}>
+            {tSightings('dateLabel')}
+          </label>
           <input
+            id="seen-at"
             type="date"
             value={seenAt}
             onChange={(e) => setSeenAt(e.target.value)}
@@ -279,8 +293,11 @@ export default function NewSightingClient() {
         </div>
 
         <div style={{ marginBottom: '8px' }}>
-          <label style={labelStyle}>{tSightings('notesLabel')}</label>
+          <label htmlFor="notes" style={labelStyle}>
+            {tSightings('notesLabel')}
+          </label>
           <textarea
+            id="notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
@@ -288,7 +305,9 @@ export default function NewSightingClient() {
           />
         </div>
         <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>{tSightings('photoLabel')}</label>
+          <span id="photo-label" style={labelStyle}>
+            {tSightings('photoLabel')}
+          </span>
 
           <input
             ref={fileInputRef}
@@ -301,7 +320,9 @@ export default function NewSightingClient() {
           />
 
           <button
+            id="photo-button"
             type="button"
+            aria-labelledby="photo-label photo-button"
             onClick={() => fileInputRef.current?.click()}
             disabled={compressing}
             style={{
@@ -315,21 +336,26 @@ export default function NewSightingClient() {
               fontWeight: 500,
               color: '#fff',
               background: '#1a1a1a',
-              border: '1px dashed #444',
+              border: '1px dashed var(--control-border)',
               borderRadius: '8px',
               cursor: compressing ? 'not-allowed' : 'pointer',
             }}
           >
-            📷 {photoFile ? tSightings('changePhoto') : tSightings('addPhoto')}
+            <span aria-hidden="true">📷</span>{' '}
+            {photoFile ? tSightings('changePhoto') : tSightings('addPhoto')}
           </button>
 
-          {compressing && (
-            <p style={{ fontSize: '13px', color: '#888', marginTop: '6px' }}>
-              {tSightings('processingPhoto')}
-            </p>
-          )}
+          <div role="status">
+            {compressing && (
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>
+                {tSightings('processingPhoto')}
+              </p>
+            )}
+          </div>
           {photoError && (
-            <p style={{ fontSize: '13px', color: '#b91c1c', marginTop: '6px' }}>{photoError}</p>
+            <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: '6px' }}>
+              {photoError}
+            </p>
           )}
           {photoPreview && (
             // photoPreview is a local blob: URL (URL.createObjectURL), not a
@@ -338,7 +364,7 @@ export default function NewSightingClient() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={photoPreview}
-              alt="Preview"
+              alt={tA11y('newPhotoPreview')}
               style={{
                 marginTop: '8px',
                 maxWidth: '100%',
@@ -355,7 +381,9 @@ export default function NewSightingClient() {
             {error}
           </p>
         )}
-        {success && <p style={successStyle}>{tSightings('sightingAdded')}</p>}
+        <div role="status">
+          {success && <p style={successStyle}>{tSightings('sightingAdded')}</p>}
+        </div>
 
         <button
           type="submit"
@@ -391,7 +419,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
 }

@@ -97,7 +97,7 @@ export default function LoginClient() {
           <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '8px' }}>
             {tAuth('loggedInTitle')}
           </h1>
-          <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
+          <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '24px' }}>
             {tAuth('signedInAs')} <strong>{currentUsername}</strong>
           </p>
 
@@ -126,7 +126,7 @@ export default function LoginClient() {
               padding: '10px 16px',
               fontSize: '15px',
               fontWeight: 600,
-              color: '#b91c1c',
+              color: 'var(--danger)',
               background: 'none',
               border: '1px solid #fecaca',
               borderRadius: '8px',
@@ -163,7 +163,7 @@ export default function LoginClient() {
         <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '4px' }}>
           {tAuth('loginTitle')}
         </h1>
-        <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '24px' }}>
           {tAuth('loginSubtitle')}
         </p>
 
@@ -183,6 +183,7 @@ export default function LoginClient() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -206,6 +207,7 @@ export default function LoginClient() {
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -224,7 +226,7 @@ export default function LoginClient() {
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: '13px',
-                  color: '#888',
+                  color: 'var(--muted)',
                   padding: '4px',
                 }}
               >
@@ -233,7 +235,7 @@ export default function LoginClient() {
             </div>
           </div>
           <div style={{ textAlign: 'right', marginTop: '6px' }}>
-            <Link href="/forgot-password" style={{ fontSize: '13px', color: '#888' }}>
+            <Link href="/forgot-password" style={{ fontSize: '13px', color: 'var(--muted)' }}>
               {tAuth('forgotPassword')}
             </Link>
           </div>
@@ -283,7 +285,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
 }

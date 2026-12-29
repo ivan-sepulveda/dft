@@ -170,9 +170,17 @@ export default function EditProfileClient() {
             }}
           >
             {avatarUrl ? (
-              <Image src={avatarUrl} alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
+              <Image
+                src={avatarUrl}
+                alt={t('avatarLabel')}
+                fill
+                sizes="100px"
+                style={{ objectFit: 'cover' }}
+              />
             ) : (
-              <span style={{ fontSize: '32px', color: '#666' }}>👤</span>
+              <span aria-hidden="true" style={{ fontSize: '32px', color: '#a3a3a3' }}>
+                👤
+              </span>
             )}
           </div>
 
@@ -191,7 +199,7 @@ export default function EditProfileClient() {
             disabled={uploadingAvatar}
             style={{
               fontSize: '13px',
-              color: '#888',
+              color: 'var(--muted)',
               background: 'none',
               border: 'none',
               cursor: uploadingAvatar ? 'not-allowed' : 'pointer',
@@ -206,7 +214,9 @@ export default function EditProfileClient() {
           </button>
 
           {avatarError && (
-            <p style={{ fontSize: '13px', color: '#b91c1c', marginTop: '6px' }}>{avatarError}</p>
+            <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: '6px' }}>
+              {avatarError}
+            </p>
           )}
         </div>
 
@@ -225,12 +235,16 @@ export default function EditProfileClient() {
             </label>
             <input
               id="displayName"
+              aria-describedby="displayName-hint"
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               style={inputStyle}
             />
-            <p style={{ fontSize: '12px', color: '#888', marginTop: '4px' }}>
+            <p
+              id="displayName-hint"
+              style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}
+            >
               {t('displayNameHint')}
             </p>
           </div>
@@ -252,21 +266,23 @@ export default function EditProfileClient() {
             </p>
           )}
 
-          {success && (
-            <p
-              style={{
-                fontSize: '14px',
-                color: '#15803d',
-                background: '#f0fdf4',
-                border: '1px solid #bbf7d0',
-                borderRadius: '6px',
-                padding: '8px 12px',
-                marginTop: '12px',
-              }}
-            >
-              {t('saveSuccess')}
-            </p>
-          )}
+          <div role="status">
+            {success && (
+              <p
+                style={{
+                  fontSize: '14px',
+                  color: '#15803d',
+                  background: '#f0fdf4',
+                  border: '1px solid #bbf7d0',
+                  borderRadius: '6px',
+                  padding: '8px 12px',
+                  marginTop: '12px',
+                }}
+              >
+                {t('saveSuccess')}
+              </p>
+            )}
+          </div>
 
           <button
             type="submit"
@@ -296,7 +312,7 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
   fontSize: '15px',
-  border: '1px solid #d4d4d4',
+  border: '1px solid var(--control-border)',
   borderRadius: '8px',
   boxSizing: 'border-box',
 }
