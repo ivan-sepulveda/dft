@@ -95,6 +95,18 @@ INSERT INTO stores (airport_id, store_name, terminal, nearest_gate)
 SELECT a.id, 'Dufry', '', NULL
 FROM airports a WHERE a.iata_code = 'GDL';
 
+INSERT INTO stores (airport_id, store_name, terminal, nearest_gate)
+SELECT a.id, 'Guadalajara Duty Free Dufry', '', 'B13'
+FROM airports a WHERE a.iata_code = 'GDL';
+
+INSERT INTO stores (airport_id, store_name, terminal, nearest_gate)
+SELECT a.id, 'Agave World', '', 'C30'
+FROM airports a WHERE a.iata_code = 'GDL';
+
+INSERT INTO stores (airport_id, store_name, terminal, nearest_gate)
+SELECT a.id, 'Guadalajara Dufry Shopping', '', 'C35'
+FROM airports a WHERE a.iata_code = 'GDL';
+
 -- ------------------------------------------------------------
 -- HKG — Hong Kong International Airport
 -- ------------------------------------------------------------
