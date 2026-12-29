@@ -4,6 +4,8 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
+import LegalLink from '@/components/LegalLink'
+import { LEGAL_VERSION } from '@/content/legal/version'
 import { createClient } from '@/lib/supabase/client'
 import { isDisposableEmail } from '@/lib/disposableEmailDomains'
 import { isDummyEmail } from '@/lib/dummyEmailAddresses'
@@ -13,11 +15,13 @@ export default function SignUpClient() {
   const supabase = createClient()
   const tAuth = useTranslations('auth')
   const tNav = useTranslations('nav')
+  const tLegal = useTranslations('legal')
 
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -43,7 +47,13 @@ export default function SignUpClient() {
       password,
       options: {
         // `app` tells the shared project's signup trigger which app this is.
-        data: { username, app: 'dft' },
+        // The terms fields record which version was accepted, and when.
+        data: {
+          username,
+          app: 'dft',
+          terms_version: LEGAL_VERSION,
+          terms_accepted_at: new Date().toISOString(),
+        },
         emailRedirectTo: window.location.origin,
       },
     })
@@ -186,6 +196,23 @@ export default function SignUpClient() {
             >
               {tAuth('passwordHint')}
             </p>
+          </div>
+
+          <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
+            <input
+              id="agree"
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              required
+              style={{ width: '18px', height: '18px', flexShrink: 0, marginTop: '1px' }}
+            />
+            <label htmlFor="agree" style={{ fontSize: '13px', lineHeight: 1.5 }}>
+              {tLegal.rich('agree', {
+                terms: (chunks) => <LegalLink href="/terms">{chunks}</LegalLink>,
+                privacy: (chunks) => <LegalLink href="/privacy">{chunks}</LegalLink>,
+              })}
+            </label>
           </div>
 
           {error && (

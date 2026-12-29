@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/siteUrl'
+import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 import '../globals.css'
 
@@ -59,6 +60,7 @@ export default async function LocaleLayout({
           <main id="main-content" tabIndex={-1} className="flex-1">
             {children}
           </main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
