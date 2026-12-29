@@ -205,6 +205,13 @@
     "editProfile": "Modifica profilo",
     "demo": "Cos'è Duty Hunter?"
   },
+  "legal": {
+    "terms": "Termini di servizio",
+    "privacy": "Informativa sulla privacy",
+    "lastUpdated": "Ultimo aggiornamento: {date}",
+    "newTab": "(si apre in una nuova scheda)",
+    "agree": "Ho almeno 18 anni, accetto i <terms>Termini di servizio</terms> e ho letto l'<privacy>Informativa sulla privacy</privacy>."
+  },
   "locations": {
     "Izmir": "Smirne",
     "Luxembourg": "Lussemburgo",

@@ -7,7 +7,16 @@ import { SITE_URL as BASE_URL } from '@/lib/siteUrl'
 // Public, discoverable pages only. Auth pages (login, signup, etc.),
 // profile/edit, sightings/new, and the feed at /home are excluded — they
 // either require a session or aren't meant to be indexed.
-const STATIC_PATHS = ['', '/demo', '/airports', '/airports/map', '/products', '/brands']
+const STATIC_PATHS = [
+  '',
+  '/demo',
+  '/airports',
+  '/airports/map',
+  '/products',
+  '/brands',
+  '/terms',
+  '/privacy',
+]
 
 // Builds the { en: url, es: url, ... } map Next.js uses for each entry's
 // hreflang alternates, so search engines see the locale variants as

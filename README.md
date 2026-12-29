@@ -120,6 +120,7 @@ Actively in development. Currently working:
 - Products: grid view with search, reference images, favoriting, per-product sightings page
 - Brands: list view with search and favoriting
 - Profile editing: display name, avatar upload (auto-resized to 500×500)
+- Terms of service (`/terms`) and privacy policy (`/privacy`), linked from the footer and accepted with a required checkbox at signup. Texts are in `dutyhunter/src/content/legal/`, one file per language; update `version.ts` there when their meaning changes
 - Full internationalization (English, Spanish, French, Italian) with automatic browser-language detection, plus translated city/country names for search and display
 - Prettier formatting set up project-wide
 
