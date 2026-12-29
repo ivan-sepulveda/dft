@@ -88,6 +88,11 @@
   "demo": {
     "title": "Cos'è Duty Hunter?",
     "intro": "Alcune sigarette, whisky e profumi sono difficili da trovare al di fuori di pochi negozi duty-free. Su Duty Hunter i viaggiatori si dicono in quale aeroporto, terminal e negozio li hanno visti.",
+    "map": {
+      "title": "Esplora gli aeroporti",
+      "description": "Sfoglia gli aeroporti di tutto il mondo su una mappa o in un elenco e aggiungi una stella a quelli sul tuo percorso.",
+      "alt": "Pagina degli aeroporti con una mappa del mondo piena di segnaposto"
+    },
     "products": {
       "title": "Cerca nel catalogo",
       "description": "Cerca un prodotto per nome o marca e aggiungi una stella a quelli che vuoi seguire.",

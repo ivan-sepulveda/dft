@@ -88,6 +88,11 @@
   "demo": {
     "title": "What is Duty Hunter?",
     "intro": "Some cigarettes, whiskeys, and fragrances are hard to find outside a few duty-free stores. Duty Hunter is where travelers tell each other which airport, terminal, and store had them.",
+    "map": {
+      "title": "Explore the airports",
+      "description": "Browse airports around the world on a map or as a list, and star the ones on your route.",
+      "alt": "Airports page showing a world map covered in airport pins"
+    },
     "products": {
       "title": "Search the catalog",
       "description": "Look up a product by name or brand, and star the ones you want to keep an eye on.",

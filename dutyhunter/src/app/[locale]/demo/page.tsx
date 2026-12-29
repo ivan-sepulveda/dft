@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import mapShot from './map.png'
 import productsShot from './products.png'
 import reportShot from './report.png'
 import sightingShot from './sighting.png'
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 }
 
 const SCREENS = [
+  { key: 'map', image: mapShot },
   { key: 'products', image: productsShot },
   { key: 'sighting', image: sightingShot },
   { key: 'report', image: reportShot },

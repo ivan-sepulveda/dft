@@ -88,6 +88,11 @@
   "demo": {
     "title": "¿Qué es Duty Hunter?",
     "intro": "Algunos cigarrillos, whiskies y fragancias son difíciles de encontrar fuera de unas pocas tiendas libres de impuestos. En Duty Hunter, los viajeros se cuentan en qué aeropuerto, terminal y tienda los vieron.",
+    "map": {
+      "title": "Explora los aeropuertos",
+      "description": "Recorre aeropuertos de todo el mundo en un mapa o en una lista y marca con una estrella los de tu ruta.",
+      "alt": "Página de aeropuertos con un mapa del mundo lleno de marcadores"
+    },
     "products": {
       "title": "Busca en el catálogo",
       "description": "Busca un producto por nombre o marca y marca con una estrella los que quieras seguir.",
