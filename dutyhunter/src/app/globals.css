@@ -56,8 +56,9 @@ h1:focus,
 /* Hidden until reached with the Tab key. */
 .skip-link {
   position: absolute;
-  left: 16px;
-  top: -100px;
+  /* Off to the side, not above: the map's link sits partway down the page. */
+  left: -9999px;
+  top: 12px;
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 8px;
@@ -67,7 +68,7 @@ h1:focus,
 }
 
 .skip-link:focus {
-  top: 12px;
+  left: 16px;
 }
 
 /* A real link whose click area covers the whole card. The card needs
